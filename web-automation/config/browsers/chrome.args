@@ -1,0 +1,2 @@
+# pabot argument file - runs the selected suites on chrome
+--variable BROWSER:chrome

@@ -1,0 +1,5 @@
+# pabot argument file for PARALLEL DEVICE runs - every suite is executed on this device.
+--variable DEVICE_NAME:emulator-1
+--variable UDID:emulator-1
+--variable APPIUM_PORT:4723
+--variable SYSTEM_PORT:8201

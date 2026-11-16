@@ -1,0 +1,17 @@
+# Device pool for PARALLEL SUITE runs (pabot --resourcefile).
+# Each suite takes one free device, so <processes> should equal the number of devices listed.
+# Every device needs its own appium_port and system_port. Edit udid to match `adb devices`.
+
+[Device1]
+tags=android
+device_name=emulator-1
+udid=emulator-1
+appium_port=4723
+system_port=8201
+
+[Device2]
+tags=android
+device_name=emulator-2
+udid=emulator-5556
+appium_port=4724
+system_port=8202

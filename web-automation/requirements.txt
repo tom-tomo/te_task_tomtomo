@@ -1,0 +1,5 @@
+robotframework==7.4.2
+robotframework-seleniumlibrary==6.8.0
+selenium==4.36.0
+robotframework-pabot==5.2.2
+robotframework-metrics==3.7.0

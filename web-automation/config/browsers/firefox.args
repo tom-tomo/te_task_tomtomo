@@ -1,0 +1,2 @@
+# pabot argument file - runs the selected suites on firefox
+--variable BROWSER:firefox

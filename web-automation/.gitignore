@@ -1,0 +1,8 @@
+.web_test_saos_venv/
+.env
+results/
+pabot_results/
+.pabotsuitenames
+__pycache__/
+*.pyc
+.DS_Store

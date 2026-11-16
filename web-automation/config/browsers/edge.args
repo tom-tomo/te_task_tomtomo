@@ -1,0 +1,2 @@
+# pabot argument file - runs the selected suites on edge
+--variable BROWSER:edge

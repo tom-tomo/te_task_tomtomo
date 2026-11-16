@@ -1,0 +1,8 @@
+.api_test_reqres_venv/
+.env
+results/
+pabot_results/
+.pabotsuitenames
+__pycache__/
+*.pyc
+.DS_Store

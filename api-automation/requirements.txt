@@ -1,0 +1,7 @@
+# API automation - pinned to the latest stable releases (verified Nov 2026)
+robotframework==7.4.2
+robotframework-requests==0.9.7
+robotframework-pabot==5.2.2
+robotframework-metrics==3.7.0
+requests>=2.32,<3
+jsonschema>=4.23,<5
