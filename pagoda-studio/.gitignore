@@ -6,3 +6,4 @@ backend/.venv/
 backend/**/__pycache__/
 backend/.pytest_cache/
 .DS_Store
+*.tsbuildinfo
