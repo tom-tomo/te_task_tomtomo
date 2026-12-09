@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+backend/.venv/
+backend/**/__pycache__/
+backend/.pytest_cache/
+.DS_Store
