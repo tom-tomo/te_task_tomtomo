@@ -11,7 +11,9 @@ import sys
 
 from flask import Flask, jsonify, request
 
-from . import __version__, ai, workspace
+from pathlib import Path
+
+from . import __version__, ai, kla6_bridge, workspace
 from .settings import SettingsStore
 
 
@@ -86,6 +88,21 @@ def create_app(store: SettingsStore | None = None, token: str | None = None) -> 
         if not root:
             raise ValueError("No workspace open")
         return jsonify(path=request.args["path"], content=workspace.read_file(root, request.args["path"]))
+
+    # ---- API module (KLA6) -------------------------------------------------
+    @app.get("/api/kla6")
+    def kla6_info():
+        return jsonify(kla6_bridge.info())
+
+    @app.post("/api/files/save")
+    def save_file():
+        # Called after the user picked the target in the native save dialog.
+        body = request.get_json(silent=True) or {}
+        target = Path(body.get("path", ""))
+        if not target.is_absolute() or not target.parent.is_dir():
+            raise ValueError("Choose a valid file location")
+        target.write_text(body.get("content", ""), "utf-8")
+        return jsonify(saved=str(target))
 
     # ---- settings ----------------------------------------------------------
     def _public_settings() -> dict:

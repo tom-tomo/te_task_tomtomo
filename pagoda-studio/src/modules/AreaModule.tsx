@@ -5,7 +5,7 @@ const INFO: Record<Area, { title: string; next: string[] }> = {
   api: {
     title: "API",
     next: [
-      "Semua fitur KLA6: import collection, editor request, Send, runner functional & performance (langkah 2)",
+            "Fitur KLA6 ada di tab Requests & Performance",
       "Collection → suite Robot Framework bergaya api-automation, dibantu AI (langkah 3)",
       "Scripting manual dan run robot dengan laporan di dalam aplikasi (langkah 3)",
     ],

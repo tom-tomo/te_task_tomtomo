@@ -5,6 +5,7 @@ import { SettingsDialog } from "./components/SettingsDialog";
 import { Welcome } from "./components/Welcome";
 import { TestCasesModule } from "./modules/TestCasesModule";
 import { AreaModule } from "./modules/AreaModule";
+import { ApiModule } from "./modules/ApiModule";
 
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
@@ -105,13 +106,18 @@ export default function App() {
       )}
 
       <main className="content">
-        {!workspace ? (
-          <Welcome recent={settings.recent_workspaces} onOpen={openFolder} health={health} />
-        ) : active === "tests" ? (
-          <TestCasesModule workspace={workspace} onReload={reload} />
-        ) : (
-          <AreaModule area={active} workspace={workspace} settings={settings} />
-        )}
+        {/* API stays mounted so KLA6 tabs and running tests survive module switches */}
+        <div className="module-host" hidden={active !== "api"}>
+          <ApiModule workspace={workspace} settings={settings} onOpenFolder={() => openFolder()} />
+        </div>
+        {active !== "api" &&
+          (!workspace ? (
+            <Welcome recent={settings.recent_workspaces} onOpen={openFolder} health={health} />
+          ) : active === "tests" ? (
+            <TestCasesModule workspace={workspace} onReload={reload} />
+          ) : (
+            <AreaModule area={active} workspace={workspace} settings={settings} />
+          ))}
       </main>
 
       <footer className="statusbar">

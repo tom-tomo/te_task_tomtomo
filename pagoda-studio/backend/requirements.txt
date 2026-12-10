@@ -6,3 +6,8 @@ openai>=2.0
 keyring>=25
 platformdirs>=4.2
 pytest>=8
+# KLA6 (vendor/k6studio)
+pyyaml>=6.0
+psutil>=5.9
+cheroot>=10.0
+cryptography>=42.0

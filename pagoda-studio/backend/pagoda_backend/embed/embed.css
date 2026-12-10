@@ -1,0 +1,28 @@
+/* Pagoda Studio skin for KLA6 when it runs inside the API module. */
+:root, :root[data-theme="espresso"] {
+  --bg: #faf9f5; --bg-soft: #f3f1ea; --bg-muted: #ece9df; --bg-hover: #e6e2d6;
+  --border: #e3e0d6; --border-strong: #cfcabd;
+  --text: #1f1e1b; --text-2: #55524c; --text-3: #8c887f;
+  --primary: #c2603f; --primary-hover: #a84f31; --on-primary: #ffffff;
+  --accent: #c2603f; --accent-soft: #f6e3da;
+  --dark: #f3f1ea; --dark-2: #e6e2d6; --on-dark: #1f1e1b; --on-dark-2: #73706a;
+  --focus: rgba(194, 96, 63, .28); --overlay: rgba(0, 0, 0, .3);
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
+  --mono: "SF Mono", Menlo, ui-monospace, monospace;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root, :root[data-theme="espresso"] {
+    --bg: #1f1e1c; --bg-soft: #262522; --bg-muted: #2c2b28; --bg-hover: #35342f;
+    --border: #3a3935; --border-strong: #4a4843;
+    --text: #ece9e1; --text-2: #c4c0b6; --text-3: #9b978e;
+    --primary: #e07a55; --primary-hover: #ea8f6d; --on-primary: #1f1e1c;
+    --accent: #e07a55; --accent-soft: #3d2c25;
+    --dark: #262522; --dark-2: #35342f; --on-dark: #ece9e1; --on-dark-2: #9b978e;
+    --grid: #33322e; --axis: #45433e;
+  }
+}
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif; font-size: 13px; }
+.topbar { background: var(--bg-soft); border-bottom: 1px solid var(--border); color: var(--text); height: 44px; }
+.topbar .brand, .theme-btn { display: none !important; }
+.topbar .k6ver { color: var(--text-3); }

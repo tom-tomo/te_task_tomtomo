@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KLA6</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%237a4b2a' stroke='%23b8893b' stroke-width='2.5'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%23fffaf0' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <script>try { var t = localStorage.getItem('kla6.theme'); if (t === 'espresso') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-logo">K</div>KLA6 <span class="brand-ver" id="studio-ver"></span></div>
+    <button class="btn sm" id="btn-new">+ New</button>
+    <button class="btn sm" id="btn-import">Import</button>
+    <div class="spacer"></div>
+    <div class="env-select">
+      <select id="env-select" title="Active environment"></select>
+      <button class="icon-btn" id="btn-env-quick" title="Edit active environment">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>
+      </button>
+    </div>
+    <button class="btn sm" id="btn-agents" title="Load generators (agents) connected to this controller">Load generators <span class="agents-badge" id="agents-badge"></span></button>
+    <span class="k6ver" id="k6ver"></span>
+    <button class="icon-btn theme-btn" id="btn-theme" title="Ganti tema (Klasik / Espresso)"></button>
+    <button class="btn sm ghost" id="btn-user" hidden title="Sign out"></button>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <nav class="side-nav" id="side-nav">
+        <button data-panel="collections" class="active">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5h12v10H4z"/><path d="M6 3.5h8"/></svg>Collections</button>
+        <button data-panel="environments">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M7 4v12"/></svg>Environments</button>
+        <button data-panel="runs">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15l4-5 3 3 6-8"/><path d="M3 17h14"/></svg>Runs</button>
+        <button data-panel="datafiles">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h7l3 3v11H5z"/><path d="M7 9h6M7 12h6M7 15h4"/></svg>Data</button>
+      </nav>
+      <div class="side-panel" id="side-panel"></div>
+    </aside>
+    <main class="workspace">
+      <div class="tabbar" id="tabbar"></div>
+      <div class="tab-content" id="tab-content"></div>
+    </main>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <input type="file" id="file-pick" hidden multiple>
+  <script src="/static/chart.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/codeedit.js"></script>
+  <script src="/static/editor.js"></script>
+  <script src="/static/runner.js"></script>
+  <script src="/static/agents.js"></script>
+  <script>App.boot();</script>
+</body>
+</html>

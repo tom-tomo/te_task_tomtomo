@@ -62,3 +62,22 @@ def test_ai_test_reports_missing_model(client):
     client.put("/api/settings/ai", json={"active_provider": "openai_compatible"})
     body = client.post("/api/ai/test", json={}).get_json()
     assert body["ok"] is False and "model" in body["error"]
+
+
+def test_kla6_embed_page_and_api(tmp_path):
+    from pagoda_backend import kla6_bridge
+
+    kapp = kla6_bridge.load(tmp_path)
+    c = kapp.test_client()
+    html = c.get("/?embed=pagoda").get_data(as_text=True)
+    assert "/pagoda/embed.css" in html and "/pagoda/embed.js" in html
+    assert "/pagoda/embed.css" not in c.get("/").get_data(as_text=True)
+    assert c.get("/pagoda/embed.js").status_code == 200
+    assert c.get("/api/collections").status_code == 200
+
+
+def test_save_file_requires_absolute_path(client, tmp_path):
+    assert client.post("/api/files/save", json={"path": "rel.txt", "content": "x"}).status_code == 400
+    target = tmp_path / "out.js"
+    assert client.post("/api/files/save", json={"path": str(target), "content": "x"}).status_code == 200
+    assert target.read_text() == "x"

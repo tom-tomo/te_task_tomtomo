@@ -57,6 +57,14 @@ export interface Health {
   platform: string;
 }
 
+export interface Kla6Info {
+  available: boolean;
+  url?: string;
+  version?: string;
+  k6?: string | null;
+  k6_path?: string | null;
+}
+
 interface BackendInfo {
   url: string;
   token: string;
@@ -116,6 +124,8 @@ export const api = {
     call<{ path: string; content: string }>("GET", `/api/workspace/file?path=${encodeURIComponent(path)}`),
   settings: () => call<Settings>("GET", "/api/settings"),
   saveAi: (update: unknown) => call<Settings>("PUT", "/api/settings/ai", update),
+  kla6: () => call<Kla6Info>("GET", "/api/kla6"),
+  saveFile: (path: string, content: string) => call<{ saved: string }>("POST", "/api/files/save", { path, content }),
   testAi: (provider?: string) =>
     call<{ ok: boolean; error?: string; reply?: string; model?: string }>("POST", "/api/ai/test", { provider }),
 };
@@ -128,4 +138,31 @@ export async function pickFolder(): Promise<string | null> {
     return typeof result === "string" ? result : null;
   }
   return window.prompt("Path to a Robot Framework project folder");
+}
+
+/** Open a URL in the system browser (app) or a new tab (browser). */
+export async function openExternal(url: string) {
+  if (isTauri()) {
+    const { openUrl } = await import("@tauri-apps/plugin-opener");
+    await openUrl(url);
+  } else {
+    window.open(url, "_blank", "noopener");
+  }
+}
+
+/** Save text to a file the user picks (native dialog in the app, browser download otherwise). */
+export async function saveTextFile(filename: string, content: string, mime = "text/plain"): Promise<string | null> {
+  if (isTauri()) {
+    const { save } = await import("@tauri-apps/plugin-dialog");
+    const path = await save({ defaultPath: filename });
+    if (!path) return null;
+    await api.saveFile(path, content);
+    return path;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return filename;
 }
